@@ -74,10 +74,10 @@ Tool lỗi thì trả `tool_result` với `is_error: true` để LLM tự xử l
 
 ### Bước 3: Context
 
-- [ ] In số token vào/ra mỗi lượt và tổng cả lần chạy.
-- [ ] **[Tôi viết]** Cắt output tool dài hơn 20.000 ký tự, kèm dòng báo cho LLM biết phần nào bị cắt.
-- [ ] Cho `read_file` nhận thêm `start_line` và `end_line`.
-- [ ] Nạp `guidelines.md` vào system prompt.
+- [x] In số token vào/ra mỗi lượt và tổng cả lần chạy.
+- [x] **[Tôi viết]** Cắt output tool dài hơn 20.000 ký tự, kèm dòng báo cho LLM biết phần nào bị cắt.
+- [x] Cho `read_file` nhận thêm `start_line` và `end_line`.
+- [x] Nạp `guidelines.md` vào system prompt.
 
 **Thí nghiệm:** chạy cùng một PR lớn trước và sau khi cắt, so token và chất lượng nhận xét.
 **Xong khi:** PR lớn không làm agent lỗi, và output nói rõ phần nào chưa được review.
