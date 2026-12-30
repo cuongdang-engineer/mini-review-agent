@@ -150,4 +150,4 @@ They measure false alarms. A prompt that makes the model complain more can catch
 A trace explains one run: which tools were called, with what input, at what cost. An eval compares many runs and gives a score. The eval tells you that something is wrong, and the trace helps you find out why.
 </details>
 
-Previous: [Step 4, permissions and safety](4-README.md). Back to the [overview](../README.md)
+Previous: [Step 4, permissions and safety](4-README.md). Next: [Step 6, MCP](6-README.md). Back to the [overview](../README.md)

@@ -40,6 +40,10 @@ mini-review-agent/
   prompts.py     # system prompt và user prompt
   permissions.py # kiểm tra đường dẫn, hỏi trước khi đăng
   tracing.py     # ghi mỗi lượt một dòng JSONL
+  mcp_server.py  # đưa các tool chỉ đọc ra qua MCP
+  mcp_client.py  # nối agent với MCP server
+  review_cli.py  # cùng các tool đó dưới dạng CLI wrapper, để so sánh
+  cli_tool.py    # tool cho agent gọi review_cli.py
   guidelines.md  # quy tắc review
   attacks/       # diff độc hại cho thí nghiệm bước 4
   traces/        # log JSONL mỗi lần chạy (không commit)
@@ -111,7 +115,7 @@ Tool lỗi thì trả `tool_result` với `is_error: true` để LLM tự xử l
 ### Bước 6: Mở rộng (chọn một)
 
 - [ ] Tách hai agent, một xem cấu trúc code và một xem test, rồi gộp kết quả.
-- [ ] Hoặc chuyển các tool sang một MCP server.
+- [x] Hoặc chuyển các tool sang một MCP server.
 
 **Xong khi:** so được với bản một agent trên cùng bộ eval và kết luận có đáng giữ không.
 

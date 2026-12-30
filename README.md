@@ -11,7 +11,7 @@ It runs on a local model (`gemma4:e4b`) through Ollama. Run all commands from th
 | 3 | [Context](steps/3-README.md) | Done |
 | 4 | [Permissions and safety](steps/4-README.md) | Done |
 | 5 | [Trace and eval](steps/5-README.md) | Code done, scores pending |
-| 6 | Extension (choose one) | Next |
+| 6 | [Extension: MCP](steps/6-README.md) | Done |
 
 ## Step 1: Calling the LLM
 
@@ -83,6 +83,20 @@ It runs on a local model (`gemma4:e4b`) through Ollama. Run all commands from th
 
 [Diagrams, mindmap and questions](steps/5-README.md)
 
+## Step 6: MCP
+
+- **Goal:** offer the tools through an MCP server, and compare it with local tools and a CLI wrapper.
+- **Verify:** the model gets identical definitions and results through MCP, on all 10 eval pull requests.
+
+  ```bash
+  .venv/bin/python 6-compare.py
+  ```
+
+- **Key takeaway:** MCP changes who can use a tool, not how well the model reviews. If your agent has a shell, a good CLI is often enough.
+- **Next step:** none. All six steps are finished.
+
+[Diagrams, mindmap and questions](steps/6-README.md)
+
 ## Reference: what goes in and out of the LLM
 
 ### Who writes what
@@ -90,7 +104,7 @@ It runs on a local model (`gemma4:e4b`) through Ollama. Run all commands from th
 | Part | Where it goes | Who writes it | Example |
 |---|---|---|---|
 | System prompt | `system` | You, in code and `guidelines.md` | "You review GitHub pull requests..." |
-| Tool definitions | `tools` | You, in `tools.py` | `get_pr_diff`, `read_file` |
+| Tool definitions | `tools` | You, in `tools.py`, or an MCP server | `get_pr_diff`, `read_file` |
 | User prompt | `messages`, role `user` | You, or your code | "Review pull request 378." |
 | Assistant reply | `messages`, role `assistant` | The model | Text, or a tool request |
 | Tool result | `messages`, role `user` | Your code | The diff |
