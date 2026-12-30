@@ -64,10 +64,10 @@ Tool lỗi thì trả `tool_result` với `is_error: true` để LLM tự xử l
 
 ### Bước 2: Vòng lặp và tool
 
-- [ ] Khai báo `get_pr_diff` và `read_file`.
-- [ ] **[Tôi viết]** Vòng lặp: gọi LLM, chạy tool, nối kết quả vào `messages`, gọi lại.
-- [ ] Dừng khi `stop_reason` khác `tool_use`, hoặc báo lỗi khi quá 20 lượt.
-- [ ] Nếu dừng vì `max_tokens`, báo rõ là kết quả bị cắt.
+- [x] Khai báo `get_pr_diff` và `read_file`.
+- [x] **[Tôi viết]** Vòng lặp: gọi LLM, chạy tool, nối kết quả vào `messages`, gọi lại.
+- [x] Dừng khi `stop_reason` khác `tool_use`, hoặc báo lỗi khi quá 20 lượt.
+- [x] Nếu dừng vì `max_tokens`, báo rõ là kết quả bị cắt.
 
 **Thí nghiệm:** đổi mô tả tool thành thật mơ hồ và xem LLM chọn tool ra sao.
 **Xong khi:** review được một PR nhỏ từ đầu đến cuối.
