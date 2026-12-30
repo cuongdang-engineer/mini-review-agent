@@ -31,6 +31,8 @@ Mỗi nhận xét gồm: file và dòng, mức độ (`must-fix` / `should-fix` 
 
 ```text
 mini-review-agent/
+  README.md      # tóm tắt từng bước, định dạng request/response, đếm token
+  steps/         # ghi chú ôn tập từng bước: sơ đồ, mindmap, câu hỏi
   N-main.py      # mỗi bước một file (1-main.py, 2-main.py, ...): đọc tham số, in kết quả
   llm.py         # một hàm gọi API, có timeout và retry
   agent.py       # vòng lặp agent
