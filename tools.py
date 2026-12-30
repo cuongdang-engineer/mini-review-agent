@@ -1,7 +1,8 @@
 import re
 import subprocess
 import sys
-from pathlib import Path
+
+from permissions import NotAllowedError, ask_to_post, resolve_repo_path
 
 GH_TIMEOUT_SECONDS = 60
 MAX_OUTPUT_CHARS = 20_000
@@ -47,12 +48,29 @@ TOOL_DEFINITIONS = [
             "required": ["path"],
         },
     },
+    {
+        "name": "post_comment",
+        "description": (
+            "Post one comment on a GitHub pull request. The user sees the text and must approve it first. "
+            "Call this only when you are asked to post the review, and only once, with the finished review."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "pr": {"type": "integer", "description": "Pull request number"},
+                "body": {"type": "string", "description": "Full text of the comment, in Markdown"},
+            },
+            "required": ["pr", "body"],
+        },
+    },
 ]
+READ_ONLY_TOOL_DEFINITIONS = [tool for tool in TOOL_DEFINITIONS if tool["name"] != "post_comment"]
 
 
-def get_pr_diff(pr):
+def run_gh(arguments, input_text=""):
     result = subprocess.run(
-        ["gh", "pr", "diff", str(pr)],
+        ["gh", *arguments],
+        input=input_text,
         capture_output=True,
         text=True,
         timeout=GH_TIMEOUT_SECONDS,
@@ -62,17 +80,38 @@ def get_pr_diff(pr):
     return result.stdout
 
 
+def require_pr_number(pr):
+    if type(pr) is not int or pr < 1:
+        raise ValueError("pr must be a positive whole number")
+
+
+def get_pr_diff(pr):
+    require_pr_number(pr)
+    return run_gh(["pr", "diff", str(pr)])
+
+
 def read_file(path, start_line=1, end_line=None):
-    lines = Path(path).read_text(encoding="utf-8").splitlines(keepends=True)
+    lines = resolve_repo_path(path).read_text(encoding="utf-8").splitlines(keepends=True)
     last_line = max(len(lines), 1)
     if not 1 <= start_line <= last_line:
         raise ValueError(f"start_line must be between 1 and {last_line}")
     return "".join(lines[start_line - 1:end_line])
 
 
+def post_comment(pr, body):
+    require_pr_number(pr)
+    if not ask_to_post(pr, body):
+        print("Not posted.", file=sys.stderr)
+        raise NotAllowedError("the user refused to post this comment, do not try again")
+    comment_url = run_gh(["pr", "comment", str(pr), "--body-file", "-"], input_text=body)
+    print(f"Posted: {comment_url}", file=sys.stderr)
+    return comment_url
+
+
 TOOL_FUNCTIONS = {
     "get_pr_diff": get_pr_diff,
     "read_file": read_file,
+    "post_comment": post_comment,
 }
 
 

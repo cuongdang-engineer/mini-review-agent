@@ -96,7 +96,7 @@ Ask: **what happens if this rule is ignored once?**
 | Skip style problems | Prompt |
 | Say what was not reviewed | Prompt and code |
 | Stop after 20 turns | Code |
-| Never read private keys (step 4) | Code |
+| Never read private keys ([step 4](4-README.md)) | Code |
 
 A prompt is a request. Code is a guarantee.
 
@@ -105,7 +105,7 @@ A prompt is a request. Code is a guarantee.
 - Only the start of a diff is kept, so files late in the alphabet, often the tests, are cut first.
 - The limit is per tool result. Many long results can still fill the context.
 - `read_file` needs a local checkout of the PR to read the missing files.
-- `read_file` can open any file on the Mac until step 4. Review only PRs you trust.
+- When this step was written, `read_file` could open any file on the Mac. Step 4 fixes that.
 
 ## Check yourself
 
@@ -127,4 +127,4 @@ The model usually follows instructions, but not always. Anything that must alway
 The prompt was too long and was cut silently. Input should grow every turn, because the history only gets longer.
 </details>
 
-Previous: [Step 2, the agent loop](2-README.md). Back to the [overview](../README.md)
+Previous: [Step 2, the agent loop](2-README.md). Next: [Step 4, permissions and safety](4-README.md). Back to the [overview](../README.md)

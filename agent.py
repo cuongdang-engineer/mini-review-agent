@@ -1,7 +1,7 @@
 import sys
 
 from llm import call_llm
-from tools import TOOL_DEFINITIONS, run_tool
+from tools import READ_ONLY_TOOL_DEFINITIONS, run_tool
 
 MAX_TURNS = 20
 
@@ -18,13 +18,13 @@ def count_input_tokens(usage):
     return usage["input_tokens"] + usage.get("cache_read_input_tokens", 0)
 
 
-def run_agent(system, user_prompt):
+def run_agent(system, user_prompt, tool_definitions=READ_ONLY_TOOL_DEFINITIONS, run_tool=run_tool):
     messages = [{"role": "user", "content": user_prompt}]
     total_input_tokens = 0
     total_output_tokens = 0
 
     for turn in range(1, MAX_TURNS + 1):
-        response = call_llm(system, messages, TOOL_DEFINITIONS)
+        response = call_llm(system, messages, tool_definitions)
         content = response["content"]
         stop_reason = response["stop_reason"]
 

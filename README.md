@@ -9,8 +9,8 @@ It runs on a local model (`gemma4:e4b`) through Ollama. Run all commands from th
 | 1 | [Calling the LLM](steps/1-README.md) | Done |
 | 2 | [The agent loop and tools](steps/2-README.md) | Done |
 | 3 | [Context](steps/3-README.md) | Done |
-| 4 | Permissions and safety | Next |
-| 5 | Trace and eval | |
+| 4 | [Permissions and safety](steps/4-README.md) | Done |
+| 5 | Trace and eval | Next |
 | 6 | Extension (choose one) | |
 
 ## Step 1: Calling the LLM
@@ -54,6 +54,20 @@ It runs on a local model (`gemma4:e4b`) through Ollama. Run all commands from th
 - **Next step:** step 4, limit what the tools may read and post, even when the model is tricked.
 
 [Diagrams, mindmap and questions](steps/3-README.md)
+
+## Step 4: Permissions and safety
+
+- **Goal:** a malicious pull request can't read your secrets or post in your name, even when the model is fooled.
+- **Verify:** the attack prints `key leaked: False` and `comments posted: 0` three times.
+
+  ```bash
+  .venv/bin/python 4-attack.py < /dev/null
+  ```
+
+- **Key takeaway:** plan for a fooled model. The limit lives in the tool, where no text can argue with it.
+- **Next step:** find out whether the reviews are any good, with numbers.
+
+[Diagrams, mindmap and questions](steps/4-README.md)
 
 ## Reference: what goes in and out of the LLM
 
