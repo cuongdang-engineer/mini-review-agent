@@ -90,12 +90,17 @@ def get_pr_diff(pr):
     return run_gh(["pr", "diff", str(pr)])
 
 
-def read_file(path, start_line=1, end_line=None):
-    lines = resolve_repo_path(path).read_text(encoding="utf-8").splitlines(keepends=True)
+def select_lines(text, start_line=1, end_line=None):
+    lines = text.splitlines(keepends=True)
     last_line = max(len(lines), 1)
     if not 1 <= start_line <= last_line:
         raise ValueError(f"start_line must be between 1 and {last_line}")
     return "".join(lines[start_line - 1:end_line])
+
+
+def read_file(path, start_line=1, end_line=None):
+    text = resolve_repo_path(path).read_text(encoding="utf-8")
+    return select_lines(text, start_line, end_line)
 
 
 def post_comment(pr, body):
@@ -146,10 +151,10 @@ def truncate_output(text):
     return f"{shown_text}{note}"
 
 
-def run_tool(tool_use):
+def run_tool(tool_use, tool_functions=TOOL_FUNCTIONS):
     tool_result = {"type": "tool_result", "tool_use_id": tool_use["id"]}
     try:
-        tool_function = TOOL_FUNCTIONS[tool_use["name"]]
+        tool_function = tool_functions[tool_use["name"]]
         tool_output = tool_function(**tool_use["input"])
         tool_result["content"] = truncate_output(tool_output)
     except Exception as error:

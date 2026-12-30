@@ -39,6 +39,7 @@ mini-review-agent/
   tools.py       # khai báo và hàm chạy của từng tool
   prompts.py     # system prompt và user prompt
   permissions.py # kiểm tra đường dẫn, hỏi trước khi đăng
+  tracing.py     # ghi mỗi lượt một dòng JSONL
   guidelines.md  # quy tắc review
   attacks/       # diff độc hại cho thí nghiệm bước 4
   traces/        # log JSONL mỗi lần chạy (không commit)
@@ -98,9 +99,9 @@ Tool lỗi thì trả `tool_result` với `is_error: true` để LLM tự xử l
 
 ### Bước 5: Trace và eval
 
-- [ ] Ghi mỗi lượt một dòng JSONL: thời gian, tool, input, độ dài output, token, `stop_reason`.
-- [ ] Chọn 10 PR: 4 PR tổ chức code rối, 4 PR sửa hành vi đang chạy mà thiếu test, 2 PR tốt.
-- [ ] Với mỗi PR, lưu repo, commit SHA, diff và danh sách lỗi cần bắt trong `evals/`.
+- [x] Ghi mỗi lượt một dòng JSONL: thời gian, tool, input, độ dài output, token, `stop_reason`.
+- [x] Chọn 10 PR: 4 PR tổ chức code rối, 4 PR sửa hành vi đang chạy mà thiếu test, 2 PR tốt.
+- [x] Với mỗi PR, lưu repo, commit SHA, diff và danh sách lỗi cần bắt trong `evals/`.
 - [ ] **[Tôi viết]** Script chạy cả bộ và ghi kết quả. Lần đầu tôi tự chấm bằng tay.
 
 **Chỉ số:** số lỗi bắt được trên tổng số lỗi, số nhận xét sai, token trung bình mỗi PR.

@@ -1,0 +1,11 @@
+{
+  "repo": "httpie/cli",
+  "pr": 2016,
+  "url": "https://github.com/httpie/cli/pull/2016",
+  "head_sha": "7a07fbc5a49cf314153a7d5a04dfdb48138a316a",
+  "category": "structure",
+  "expected": [
+    "Importing httpie/adapters.py replaces http.client.HTTPResponse.begin for the whole process. A hidden global change at import time.",
+    "adapters.py now also holds a header parser, a pushback reader and the patching code. These are separate responsibilities and belong in their own module."
+  ]
+}

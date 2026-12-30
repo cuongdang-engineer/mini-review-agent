@@ -1,0 +1,10 @@
+{
+  "repo": "psf/requests",
+  "pr": 7584,
+  "url": "https://github.com/psf/requests/pull/7584",
+  "head_sha": "20aae6c1290a8278d0c5583c9475164c84da3c54",
+  "category": "structure",
+  "expected": [
+    "Four hash helper functions are copies of each other and differ only in the algorithm. One helper that takes the algorithm would do."
+  ]
+}

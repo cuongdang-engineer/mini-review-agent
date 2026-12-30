@@ -1,0 +1,10 @@
+{
+  "repo": "psf/requests",
+  "pr": 7529,
+  "url": "https://github.com/psf/requests/pull/7529",
+  "head_sha": "3b008ffde4fb9c16b0d81bc57c83bb7c66c83516",
+  "category": "missing-test",
+  "expected": [
+    "Digest authentication now decodes bytes credentials, but there is no test for it."
+  ]
+}

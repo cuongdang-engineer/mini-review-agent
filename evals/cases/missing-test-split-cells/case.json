@@ -1,0 +1,11 @@
+{
+  "repo": "Textualize/rich",
+  "pr": 4118,
+  "url": "https://github.com/Textualize/rich/pull/4118",
+  "head_sha": "6bf92166a4a11dadfdab2439503bfa4c226a2c85",
+  "category": "missing-test",
+  "expected": [
+    "The splitting algorithm is rewritten without any test.",
+    "When the cut falls exactly before a double-width character, the character is replaced by spaces and the left part becomes too wide."
+  ]
+}

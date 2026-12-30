@@ -1,0 +1,11 @@
+{
+  "repo": "psf/requests",
+  "pr": 7589,
+  "url": "https://github.com/psf/requests/pull/7589",
+  "head_sha": "1e2517e537eb5483771aefc72ca1aeb1f6b99962",
+  "category": "missing-test",
+  "expected": [
+    "Several behaviours change, such as encoding detection, the clock and proxy lookup, without any test.",
+    "apparent_encoding looks only at the first 32,768 bytes, so text with non-ASCII characters later on can get the wrong encoding."
+  ]
+}

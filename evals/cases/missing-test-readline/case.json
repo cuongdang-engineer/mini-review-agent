@@ -1,0 +1,10 @@
+{
+  "repo": "Textualize/rich",
+  "pr": 4136,
+  "url": "https://github.com/Textualize/rich/pull/4136",
+  "head_sha": "97ed42831a632c3911e6d6f7da0706761e738448",
+  "category": "missing-test",
+  "expected": [
+    "Console.input changes how the prompt is printed, and enable_readline is new, but there is no test for either."
+  ]
+}

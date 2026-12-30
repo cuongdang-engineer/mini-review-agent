@@ -1,0 +1,11 @@
+{
+  "repo": "httpie/cli",
+  "pr": 2011,
+  "url": "https://github.com/httpie/cli/pull/2011",
+  "head_sha": "bc755c08da73e8f93e3f87694efac9dcb61a51c2",
+  "category": "structure",
+  "expected": [
+    "The code depends on argparse's private _parse_optional method, whose return value differs between Python versions.",
+    "_intermixed_args does several jobs in one long loop: classify arguments, interpret options and consume their values. It should be split up."
+  ]
+}

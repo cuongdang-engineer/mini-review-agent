@@ -10,8 +10,8 @@ It runs on a local model (`gemma4:e4b`) through Ollama. Run all commands from th
 | 2 | [The agent loop and tools](steps/2-README.md) | Done |
 | 3 | [Context](steps/3-README.md) | Done |
 | 4 | [Permissions and safety](steps/4-README.md) | Done |
-| 5 | Trace and eval | Next |
-| 6 | Extension (choose one) | |
+| 5 | [Trace and eval](steps/5-README.md) | Code done, scores pending |
+| 6 | Extension (choose one) | Next |
 
 ## Step 1: Calling the LLM
 
@@ -68,6 +68,20 @@ It runs on a local model (`gemma4:e4b`) through Ollama. Run all commands from th
 - **Next step:** find out whether the reviews are any good, with numbers.
 
 [Diagrams, mindmap and questions](steps/4-README.md)
+
+## Step 5: Trace and eval
+
+- **Goal:** decide on a prompt change from data, not from one good-looking answer.
+- **Verify:** after you run and grade two prompt versions, their scores are printed one after the other. No version is graded yet.
+
+  ```bash
+  .venv/bin/python 5-main.py score baseline ask-for-tests
+  ```
+
+- **Key takeaway:** one good answer proves nothing. Compare two prompts on the same pull requests, several times each.
+- **Next step:** let other programs use the same tools.
+
+[Diagrams, mindmap and questions](steps/5-README.md)
 
 ## Reference: what goes in and out of the LLM
 

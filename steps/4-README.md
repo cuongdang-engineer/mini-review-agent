@@ -139,4 +139,4 @@ Yes, through a symlink. That is why the code resolves the real path first, then 
 The model can still finish the review without that file. The message also tells it not to try again.
 </details>
 
-Previous: [Step 3, context](3-README.md). Back to the [overview](../README.md)
+Previous: [Step 3, context](3-README.md). Next: [Step 5, trace and eval](5-README.md). Back to the [overview](../README.md)

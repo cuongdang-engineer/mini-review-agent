@@ -1,0 +1,10 @@
+{
+  "repo": "pallets/click",
+  "pr": 3868,
+  "url": "https://github.com/pallets/click/pull/3868",
+  "head_sha": "425104296015c9ffb63fbbe4d9db12d3ae0ef12a",
+  "category": "structure",
+  "expected": [
+    "_split_editor_command mixes quoting rules, file system checks and path guessing in nested branches with several return points. It is hard to follow and should be split up."
+  ]
+}

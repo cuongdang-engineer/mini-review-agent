@@ -1,0 +1,69 @@
+diff --git a/src/requests/_internal_utils.py b/src/requests/_internal_utils.py
+index 0466a7d347..2514d06dd9 100644
+--- a/src/requests/_internal_utils.py
++++ b/src/requests/_internal_utils.py
+@@ -44,8 +44,4 @@ def unicode_is_ascii(u_string: str) -> bool:
+     :rtype: bool
+     """
+     assert isinstance(u_string, str)
+-    try:
+-        u_string.encode("ascii")
+-        return True
+-    except UnicodeEncodeError:
+-        return False
++    return u_string.isascii()
+diff --git a/src/requests/cookies.py b/src/requests/cookies.py
+index 24dd9a7829..cdb2a766e8 100644
+--- a/src/requests/cookies.py
++++ b/src/requests/cookies.py
+@@ -593,7 +593,7 @@ def cookiejar_from_dict(
+         cookiejar = RequestsCookieJar()
+ 
+     if cookie_dict is not None:
+-        names_from_jar = [cookie.name for cookie in cookiejar]
++        names_from_jar = {cookie.name for cookie in cookiejar}
+         for name in cookie_dict:
+             if overwrite or (name not in names_from_jar):
+                 cookiejar.set_cookie(create_cookie(name, cookie_dict[name]))
+diff --git a/src/requests/models.py b/src/requests/models.py
+index 17b39cd1b3..78771c9ef3 100644
+--- a/src/requests/models.py
++++ b/src/requests/models.py
+@@ -897,7 +897,7 @@ def next(self) -> PreparedRequest | None:
+     def apparent_encoding(self) -> str | None:
+         """The apparent encoding, provided by the charset_normalizer or chardet libraries."""
+         if chardet is not None:
+-            return chardet.detect(self.content)["encoding"]
++            return chardet.detect(self.content[:32768])["encoding"]
+         else:
+             # If no character detection library is available, we'll fall back
+             # to a standard Python utf-8 str.
+diff --git a/src/requests/sessions.py b/src/requests/sessions.py
+index d11355be66..1d8d79d3b8 100644
+--- a/src/requests/sessions.py
++++ b/src/requests/sessions.py
+@@ -67,10 +67,7 @@
+     from .adapters import BaseAdapter
+ 
+ # Preferred clock, based on which one is more accurate on a given system.
+-if sys.platform == "win32":
+-    preferred_clock = time.perf_counter
+-else:
+-    preferred_clock = time.time
++preferred_clock = time.perf_counter
+ 
+ 
+ def merge_setting(
+diff --git a/src/requests/utils.py b/src/requests/utils.py
+index fff6edf4be..b9f4c9dd9b 100644
+--- a/src/requests/utils.py
++++ b/src/requests/utils.py
+@@ -930,7 +930,7 @@ def resolve_proxies(
+     new_proxies = proxies.copy()
+ 
+     if trust_env and not should_bypass_proxies(url, no_proxy=no_proxy):
+-        environ_proxies = get_environ_proxies(url, no_proxy=no_proxy)
++        environ_proxies = getproxies()
+ 
+         proxy = environ_proxies.get(scheme, environ_proxies.get("all"))
+ 
