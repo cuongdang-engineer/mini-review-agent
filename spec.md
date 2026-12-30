@@ -56,8 +56,8 @@ Tool lỗi thì trả `tool_result` với `is_error: true` để LLM tự xử l
 
 ### Bước 1: Gọi LLM
 
-- [ ] **[Tôi viết]** `call_llm(system, messages, tools)` trả về JSON thô.
-- [ ] In `content`, `stop_reason` và `usage`.
+- [x] **[Tôi viết]** `call_llm(system, messages, tools)` trả về JSON thô.
+- [x] In `content`, `stop_reason` và `usage`.
 
 **Thí nghiệm:** cho nó biết tên tôi, rồi hỏi lại ở request thứ hai, một lần có gửi kèm lịch sử và một lần không.
 **Xong khi:** tôi giải thích được vì sao LLM "nhớ" được hội thoại.
